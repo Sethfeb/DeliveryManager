@@ -16,12 +16,23 @@
 - **언어**: Kotlin 1.9, UI: Jetpack Compose, DB: Room
 
 ## 빌드·실행
-```bash
+
+### 에뮬레이터에서 실행 (권장)
+1. **Android Studio** 실행 → **File → Open** → `D:\Seth Development\DeliveryTracker` 선택
+2. **Sync Project with Gradle Files** 완료 대기
+3. 상단 **Run** 버튼(▶) 클릭 또는 **Run → Run 'app'**
+4. 기기 선택: **Medium_Phone_API_36.1** 등 사용 중인 AVD 선택
+
+에뮬레이터가 꺼져 있으면 **Tools → Device Manager**에서 AVD를 먼저 실행할 수 있습니다.
+
+### 커맨드라인 (Windows)
+```bat
 cd "D:\Seth Development\DeliveryTracker"
-./gradlew assembleDebug
-# APK: app/build/outputs/apk/debug/app-debug.apk
+set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
+gradlew.bat installDebug
 ```
-Android Studio에서 프로젝트 열고 Run으로 에뮬레이터/기기 실행.
+- JDK 21 사용 시 일부 환경에서 `JdkImageTransform`/jlink 오류가 나올 수 있음. 이 경우 위처럼 **Android Studio에서 Run**으로 실행하면 됨.
+- APK만 빌드: `gradlew.bat assembleDebug` → `app\build\outputs\apk\debug\app-debug.apk`
 
 ## 테스트
 ```bash
